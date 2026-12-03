@@ -515,8 +515,8 @@ class LunarLander(gym.Env, EzPickle):
         else:
             SIDE_ENGINE_POWER = self.SIDE_ENGINE_POWER_range[0]
 
-        initial_forcex = (env_create_info[2] * 2 - 1) * self.INITIAL_RANDOM
-        initial_forcey = (env_create_info[3] * 2 - 1) * self.INITIAL_RANDOM
+        initial_forcex = float((env_create_info[2] * 2 - 1) * self.INITIAL_RANDOM)
+        initial_forcey = float((env_create_info[3] * 2 - 1) * self.INITIAL_RANDOM)
 
         return MAIN_ENGINE_POWER, SIDE_ENGINE_POWER, initial_forcex, initial_forcey
 
@@ -726,17 +726,19 @@ class LunarLander(gym.Env, EzPickle):
         reward -= s_power * 0.03
 
         terminated = False
+        success = False
         if self.game_over or abs(state[0]) >= 1.0:
             terminated = True
             reward = -100
         if not self.lander.awake:
             terminated = True
             reward = +100
+            success = True
 
         if self.render_mode == "human":
             self.render()
         # truncation=False as the time limit is handled by the `TimeLimit` wrapper added during `make`
-        return np.array(state, dtype=np.float32), reward, terminated, False, {}
+        return np.array(state, dtype=np.float32), reward, terminated, False, {"success": success}
 
     def render(self):
         if self.render_mode is None:

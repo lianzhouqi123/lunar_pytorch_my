@@ -120,7 +120,7 @@ def twin_delayed_deep_deterministic_policy_gradient(
     start_timestep: int = 25000,
     update_frequency: int = 2,
 ):
-    env = gym.make("Walker2d-v2")
+    env = gym.make("Walker2d-v4")
 
     state_dim = env.observation_space.shape[0]
     action_dim = env.action_space.shape[0]
@@ -158,7 +158,7 @@ def twin_delayed_deep_deterministic_policy_gradient(
             else:
                 action = env.action_space.sample()
 
-            next_state, reward, done, _ = env.step(action)
+            next_state, reward, done, _, _ = env.step(action)
             replay_buffer.append(
                 state=state,
                 action=action,
